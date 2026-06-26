@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.templateprocessor">
+    <extension target="org.nuxeo.template.service.TemplateProcessorComponent" point="contextExtension">
+        <documentation>
+            Adds utility functions in the context
+            <ul>
+                <li>dmsFn.getDocument(String id) : Return a document from its id</li>
+                <li>dmsFn.getAncestor(String type) : Get an ancestor (parent) document of a type</li>
+                <li>dmsFn.getAncestor(DocumentModel doc, String type) : Get an ancestor (parent) document of a type</li>
+                <li>dmsFn.getChildren(String type) : Get all childrens of a type</li>
+                <li>dmsFn.getChildren(DocumentModel doc, String type) : Get all childrens of a type</li>
+                <li>dmsFn.getSubPropertyListAsString(DocumentModel document, String property, String subProperty)</li>
+                <li>dmsFn.getTemplateProperty(String propertyName)</li>
+                <li>dmsFn.getCurrentDate()</li>
+                <li>dmsFn.getCurrentUser() : Get the current user full name</li>
+                <li>dmsFn.getFullName(String username) : Get the full name from a username</li>
+            </ul>
+        </documentation>
+
+        <contextFactory name="arendeFunctions" class="se.dms.diarium.backend.template.helpers.DMSExtensionsFactory">
+            <aliasName>dmsFn</aliasName>
+        </contextFactory>
+    </extension>
+</component>

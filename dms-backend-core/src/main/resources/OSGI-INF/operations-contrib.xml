@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.operations">
+
+    <extension point="operations" target="org.nuxeo.ecm.core.operation.OperationServiceComponent">
+    
+        <!-- Archive  Export operations -->
+        <operation class="se.dms.diarium.backend.archive.operations.InitArchiveExport"/>
+        <operation class="se.dms.diarium.backend.archive.operations.RunArchiveExport"/>
+
+        <!-- CSV Export operations -->
+        <operation class="se.dms.diarium.backend.export.csv.operations.CSVExport"/>
+        
+        <!-- ZIP Export operations -->
+        <operation class="se.dms.diarium.backend.export.zip.operations.ZipExport"/>
+        <operation class="se.dms.diarium.backend.export.zip.operations.RestartZipExport"/>
+        <operation class="se.dms.diarium.backend.export.zip.operations.DownloadZipExport"/>
+        
+        <!-- Importer operations -->
+        <operation class="se.dms.diarium.backend.importer.operations.ExtractData"/>
+        <operation class="se.dms.diarium.backend.importer.operations.CreateHandling"/>
+        <operation class="se.dms.diarium.backend.importer.operations.GetSourceMailMessage"/>
+
+        <!-- Importer Bulk operations -->
+        <operation class="se.dms.diarium.backend.importer.bulk.operations.LaunchImporter"/>
+
+        <!-- Lifecycle operations -->
+        <operation class="se.dms.diarium.backend.lifecycle.operations.GetLifecycleTransitions"/>
+        <operation class="se.dms.diarium.backend.lifecycle.operations.GetDocumentLifecycleHistory"/>
+
+        <!-- CSV loader operations -->
+        <operation class="se.dms.diarium.backend.loader.operations.LoadReferenceData"/>
+
+        <!-- Mail operations -->
+        <operation class="se.dms.diarium.backend.mail.operations.SendMailFromArende"/>
+        <operation class="se.dms.diarium.backend.mail.operations.GetRenderedMailTemplate"/>
+
+        <!-- Statistics operations -->
+        <operation class="se.dms.diarium.backend.statistics.operations.GetStatistics"/>        
+
+        <!-- Template / Template rendering  operations -->
+        <operation class="se.dms.diarium.backend.template.operations.FilterTemplatesByType"/>
+        <operation class="se.dms.diarium.backend.template.operations.GenerateFromTemplate"/>
+        <operation class="se.dms.diarium.backend.template.operations.SaveUtkastTemplatePropertiesAndRenderPDF"/>
+
+        <!-- DMS "standard" operations -->
+        <operation class="se.dms.diarium.backend.operations.CreateHandlingFromNote"/>
+        <operation class="se.dms.diarium.backend.operations.DMSDocumentSuggestion"/>
+        <operation class="se.dms.diarium.backend.operations.ListAllFiles"/>
+        <operation class="se.dms.diarium.backend.operations.UpdateArendeAssignees"/>
+        <operation class="se.dms.diarium.backend.operations.UtkastToHandling"/>
+
+        <!-- Deprecated ?? -->
+        <operation class="se.dms.diarium.backend.operations.DownloadFiles"/>
+
+
+    </extension>
+
+</component>

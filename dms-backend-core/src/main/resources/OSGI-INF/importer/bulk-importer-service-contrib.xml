@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.importer.bulk.service">
+
+    <implementation class="se.dms.diarium.backend.importer.bulk.services.DMSImporterService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.importer.bulk.services.DMSImporterService"/>
+    </service>
+</component>

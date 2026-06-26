@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.template.service">
+
+    <documentation>
+        Service to provide support to manage template
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.template.services.TemplateService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.template.services.TemplateService"/>
+    </service>
+</component>

@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.notifications">
+
+    <require>org.nuxeo.ecm.platform.notification.service.NotificationContrib</require>
+
+    <extension point="notifications" target="org.nuxeo.ecm.platform.ec.notification.service.NotificationService">
+
+        <notification autoSubscribed="true" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.subscriptions.updated" name="Subscriptions updated"
+                      subject="Ny prenumeration" template="subscriptionsUpdated">
+            <event name="subscriptionAssigned"/>
+        </notification>
+
+        <notification autoSubscribed="false" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.modif" name="Modification"
+                      subject="${docTitle} har modifierats av ${author}" template="modif">
+            <event name="documentModified"/>
+        </notification>
+
+        <notification autoSubscribed="false" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.create" name="Creation"
+                      subject="${docTitle} har skapats av ${author}" template="modif">
+            <event name="documentCreated"/>
+        </notification>
+
+        <notification autoSubscribed="false" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.workflow" name="Workflow Change" subject="Ändring av arbetsflöde"
+                      template="workflow">
+            <event name="workflowNewProcessStarted"/>
+            <event name="workflowProcessEnded"/>
+            <event name="workflowProcessCanceled"/>
+            <event name="workflowAbandoned"/>
+            <event name="workflowTaskCompleted"/>
+            <event name="workflowTaskRejected"/>
+            <event name="workflowTaskAssigned"/>
+        </notification>
+
+        <notification autoSubscribed="false" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.appReviewStarted" name="Approbation review started"
+                      subject="Granskning påbörjad för ${docTitle}" template="aprobationWorkflowStarted">
+            <event name="workflowNewProcessStarted"/>
+        </notification>
+
+        <notification autoSubscribed="true" availableIn="Arende" channel="email" enabled="true"
+                      label="label.nuxeo.notifications.taskAssigned" name="Task assigned"
+                      subject="Uppgift tilldelad för ${docTitle}" template="workflowTaskAssigned">
+            <event name="workflowTaskAssigned"/>
+        </notification>
+
+    </extension>
+</component>

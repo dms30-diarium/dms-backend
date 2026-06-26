@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.listeners">
+
+    <extension point="listener" target="org.nuxeo.ecm.core.event.EventServiceComponent">
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.AboutToCreateOrEditArende"
+                  name="AboutToCreateOrEditArende">
+            <event>aboutToCreate</event>
+            <event>beforeDocumentModification</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.ArendeCreatedListener"
+                  name="ArendeCreatedListener">
+            <event>documentCreated</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.AboutToCreateOrEditHandling"
+                  name="AboutToCreateOrEditHandling">
+            <event>aboutToCreate</event>
+            <event>beforeDocumentModification</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.UtkastCreated"
+                  name="UtkastCreated">
+            <event>documentCreated</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.FilAndVariantCreated"
+                  name="FilAndVariantCreated">
+            <event>documentCreated</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.ArendeLifeCycleChanged"
+                  name="ArendeLifeCycleChanged">
+            <event>lifecycle_transition_event</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.HandlingLifeCycleChanged"
+                  name="HandlingLifeCycleChanged">
+            <event>lifecycle_transition_event</event>
+        </listener>
+
+        <listener async="false" postCommit="false" class="se.dms.diarium.backend.listeners.WorkflowInfoListener"
+                  name="WorkflowInfoListener">
+            <event>afterWorkflowStarted</event>
+            <event>workflowTaskAssigned</event>
+            <event>workflowTaskDelegated</event>
+            <event>workflowTaskReassigned</event>
+            <event>workflowTaskCompleted</event>
+            <event>workflowCanceled</event>
+        </listener>
+
+        <listener async="true" postCommit="true" class="se.dms.diarium.backend.export.zip.listeners.ZipExportListener"
+                  name="ZipExportListener">
+            <event>documentCreated</event>
+        </listener>
+
+        <listener async="true" postCommit="true" class="se.dms.diarium.backend.importer.bulk.listeners.DMSImporterListener"
+                  name="invoiceImportListener">
+             <event>DMSImportEvent</event>
+        </listener>
+        
+        <listener async="true" postCommit="true" class="se.dms.diarium.backend.importer.listeners.DataExtractionListener"
+                  name="DataExtractionListener">
+            <event>documentCreated</event>
+        </listener>
+
+    </extension>
+</component>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.elasticsearch.nummergen.sequencers">
+
+    <require>org.nuxeo.ecm.platform.uidgen.contribs</require>
+
+    <extension target="org.nuxeo.ecm.core.uidgen.UIDGeneratorService" point="sequencers">
+
+        <sequencer name="handling-nummergen" enabled="${elasticsearch.enabled:=true}"
+                   class="org.nuxeo.elasticsearch.seqgen.ESUIDSequencer"
+                   default="${elasticsearch.enabled:=true}"/>
+
+        <sequencer name="arende-nummergen" enabled="${elasticsearch.enabled:=true}"
+                   class="org.nuxeo.elasticsearch.seqgen.ESUIDSequencer"
+                   default="${elasticsearch.enabled:=true}"/>
+    </extension>
+
+</component>

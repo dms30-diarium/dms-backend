@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.mail.data.extraction.service">
+
+    <documentation>
+        Service to handle mail data extraction
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.importer.services.DataExtractionService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.importer.services.DataExtractionService"/>
+    </service>
+</component>

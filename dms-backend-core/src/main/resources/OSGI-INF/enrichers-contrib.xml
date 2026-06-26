@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.enrichers">
+
+    <extension target="org.nuxeo.ecm.core.io.MarshallerRegistry" point="marshallers">
+        <register class="se.dms.diarium.backend.enrichers.DeadlineAndReminderEnricher" enable="true"/>
+    </extension>
+
+    <extension target="org.nuxeo.ecm.core.io.MarshallerRegistry" point="marshallers">
+        <register class="se.dms.diarium.backend.enrichers.LifeCycleTransitionsEnricher" enable="true"/>
+    </extension>
+
+    <extension target="org.nuxeo.ecm.core.io.MarshallerRegistry" point="marshallers">
+        <register class="se.dms.diarium.backend.enrichers.DocumentLifeCycleHistoryEnricher" enable="true"/>
+    </extension>
+    
+    <extension target="org.nuxeo.runtime.ConfigurationService" point="configuration">
+        <property list="true" name="org.nuxeo.web.ui.enrichers.document">hasContent</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">firstAccessibleAncestor</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">permissions</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">breadcrumb</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">preview</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">favorites</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">subscribedNotifications</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">thumbnail</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">renditions</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">pendingTasks</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">runnableWorkflows</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">runningWorkflows</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">collections</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">audit</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">subtypes</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">tags</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">publications</property>
+        <property name="org.nuxeo.web.ui.enrichers.document">deadlineOchPaminnelse</property>
+    </extension>
+</component>

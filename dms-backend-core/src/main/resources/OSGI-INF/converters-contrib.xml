@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.converters">
+    <require>org.nuxeo.ecm.platform.commandline.executor.service.defaultContrib</require>
+    
+    <extension point="command" target="org.nuxeo.ecm.platform.commandline.executor.service.CommandLineExecutorComponent">
+        <command name="eml2pdf-eml-to-pdf" enabled="true">
+            <commandLine>eml2pdf.sh</commandLine>
+            <parameterString>#{sourceFilePath} #{targetFilePath}</parameterString>
+            <installationDirective>You need to install eml2pdf</installationDirective>
+        </command>
+
+        <command name="msg2pdf-msg-to-pdf" enabled="true">
+            <commandLine>msg2pdf.sh</commandLine>
+            <parameterString>#{sourceFilePath} #{targetFilePath}</parameterString>
+            <installationDirective>You need to install msg2pdf</installationDirective>
+        </command>
+    </extension>
+
+    <extension point="converter" target="org.nuxeo.ecm.core.convert.service.ConversionServiceImpl">
+        <converter name="eml2pdf-eml-to-pdf" class="org.nuxeo.ecm.platform.convert.plugins.CommandLineConverter">
+            <sourceMimeType>message/rfc822</sourceMimeType>
+            <destinationMimeType>application/pdf</destinationMimeType>
+            <parameters>
+                <parameter name="CommandLineName">eml2pdf-eml-to-pdf</parameter>
+            </parameters>
+        </converter>
+
+        <converter name="msg2pdf-msg-to-pdf" class="org.nuxeo.ecm.platform.convert.plugins.CommandLineConverter">
+            <sourceMimeType>application/vnd.ms-outlook</sourceMimeType>
+            <destinationMimeType>application/pdf</destinationMimeType>
+            <parameters>
+                <parameter name="CommandLineName">msg2pdf-msg-to-pdf</parameter>
+            </parameters>
+        </converter>
+    </extension>
+</component>

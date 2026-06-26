@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.csv.export">
+
+    <extension target="org.nuxeo.ecm.core.bulk" point="actions">
+        <action name="customCsvExport" inputStream="bulk/customCsvExport" bucketSize="100" batchSize="50" httpEnabled="true"
+                defaultScroller="${nuxeo.core.bulk.csvExport.scroller:=default}"
+                defaultQueryLimit="${nuxeo.core.bulk.csvExport.queryLimit:=100000}"
+                validationClass="se.dms.diarium.backend.export.csv.validation.CustomCSVExportValidation"/>
+    </extension>
+
+    <extension target="org.nuxeo.runtime.stream.service" point="streamProcessor">
+        <streamProcessor name="customCsvExport" class="se.dms.diarium.backend.export.csv.CustomCSVExportAction"
+                         defaultConcurrency="${nuxeo.bulk.action.csvExport.defaultConcurrency:=2}"
+                         defaultPartitions="${nuxeo.bulk.action.csvExport.defaultPartitions:=4}">
+            <policy name="default" maxRetries="3" delay="1s" maxDelay="10s" continueOnFailure="true"/>
+            <stream name="bulk/customMakeBlob">
+                <filter name="overflow" class="org.nuxeo.ecm.core.transientstore.computation.TransientStoreOverflowRecordFilter">
+                    <option name="storeName">default</option>
+                    <option name="prefix">customcsvoverflow</option>
+                    <option name="thresholdSize">990000</option>
+                </filter>
+            </stream>
+            <option name="produceImmediate">true</option>
+        </streamProcessor>
+    </extension>
+
+    <extension target="org.nuxeo.ecm.core.transientstore.TransientStorageComponent" point="store">
+        <store name="customCsvExport"/>
+    </extension>
+
+    <require>org.nuxeo.ecm.core.io.MarshallerRegistry.csv.marshallers</require>
+    
+    <extension target="org.nuxeo.ecm.core.io.MarshallerRegistry" point="marshallers">
+        <register class="org.nuxeo.ecm.platform.csv.export.io.DocumentModelListCSVWriter" enable="false"/>
+        <register class="org.nuxeo.ecm.platform.csv.export.io.DocumentModelCSVWriter" enable="false"/>
+        <register class="org.nuxeo.ecm.platform.csv.export.io.DocumentPropertyCSVWriter" enable="false"/>
+
+        <register class="se.dms.diarium.backend.export.csv.marshallers.CustomDocumentModelListCSVWriter" enable="true"/>
+        <register class="se.dms.diarium.backend.export.csv.marshallers.CustomDocumentModelCSVWriter" enable="true"/>
+        <register class="se.dms.diarium.backend.export.csv.marshallers.CustomDocumentPropertyCSVWriter" enable="true"/>
+    </extension>
+
+</component>

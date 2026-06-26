@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.blob.service">
+
+    <documentation>
+        Service to provide support to manage blobs
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.blob.services.BlobService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.blob.services.BlobService"/>
+    </service>
+</component>

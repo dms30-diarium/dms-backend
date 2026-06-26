@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.lifecycle.service">
+
+    <documentation>
+        Service to provide support to manage lifecycle
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.lifecycle.services.DMSLifecycleService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.lifecycle.services.DMSLifecycleService"/>
+    </service>
+</component>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.watermark.service">
+
+    <documentation>
+        Service to provide support to manage watermark
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.blob.services.WatermarkService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.blob.services.WatermarkService"/>
+    </service>
+</component>

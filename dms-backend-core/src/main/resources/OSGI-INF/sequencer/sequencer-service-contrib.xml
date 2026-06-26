@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.sequencer.service">
+
+    <documentation>
+        Service to provide support to retrieve new sequence from ES
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.sequencer.services.SequencerService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.sequencer.services.SequencerService"/>
+    </service>
+</component>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.statistics.service">
+
+    <documentation>
+        Service to provide repository statistics
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.statistics.service.StatisticsService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.statistics.service.StatisticsService"/>
+    </service>
+</component>

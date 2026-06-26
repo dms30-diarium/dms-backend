@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<component name="se.dms.diarium.backend.core.export.zip.service">
+
+    <documentation>
+        Service to provide Zip export feature
+    </documentation>
+
+    <implementation class="se.dms.diarium.backend.export.zip.services.ZipExportService"/>
+
+    <service>
+        <provide interface="se.dms.diarium.backend.export.zip.services.ZipExportService"/>
+    </service>
+</component>
